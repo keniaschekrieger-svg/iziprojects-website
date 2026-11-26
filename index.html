@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philipp Izosimov | Video und Foto in NRW</title>
+<meta name="description" content="Video und Foto für Kampfsport-Events, Unternehmen, Messen und Motorsport in NRW. Philipp Izosimov, Videograf und Fotograf.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --bg:#0f0f10; --ink:#f1efec; --muted:#a3a19d; --line:#2a2a2d; --card:#18181a;
+  --accent:#d6402c; --accent-ink:#fff8f5; --ease:cubic-bezier(0.16,1,0.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:24px}
+.cond{font-family:Archivo,sans-serif;font-stretch:65%;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-0.005em}
+.btn{display:inline-flex;align-items:center;height:54px;padding:0 28px;border-radius:4px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform .35s var(--ease),background .25s var(--ease)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn-red{background:var(--accent);color:var(--accent-ink)}
+.btn-red:hover{background:#e04a35}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bg)}
+nav{position:sticky;top:0;z-index:10;background:rgba(15,15,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+nav .brand{font-family:Archivo,sans-serif;font-stretch:70%;font-weight:900;font-size:24px;text-transform:uppercase;text-decoration:none}
+nav .btn{height:44px;padding:0 20px;font-size:15px}
+
+.hero{padding-block:40px 80px}
+.hero h1{font-size:clamp(56px,11vw,176px)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .row{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;margin-top:40px;align-items:end}
+.hero p{font-size:20px;max-width:38ch;color:var(--muted)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+
+.niches{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;padding-bottom:96px}
+.niche{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:560px;border-radius:4px;overflow:hidden;text-decoration:none;background:var(--card);isolation:isolate}
+.niche img,.niche video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.niche::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,15,16,0) 35%,rgba(15,15,16,.92) 100%)}
+.niche:hover img,.niche:hover video{transform:scale(1.04)}
+.niche .in{padding:28px}
+.niche .tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.niche h2{font-size:clamp(40px,3.6vw,60px);hyphens:manual;overflow-wrap:anywhere}
+.niche.main h2{font-size:clamp(44px,4.6vw,76px)}
+.niche p{color:#d2d0cc;font-size:17px;margin-top:12px;max-width:34ch}
+.niche .go{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-weight:600}
+.niche .go span{display:inline-block;transition:transform .4s var(--ease)}
+.niche:hover .go span{transform:translateX(6px)}
+.niche.main .go{color:var(--accent)}
+
+.robin{padding-bottom:96px}
+.robin .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px;flex-wrap:wrap}
+.robin h2{font-size:clamp(44px,5.5vw,88px)}
+.robin .head p{color:var(--muted);font-size:18px;max-width:34ch}
+.robin .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.robin img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;background:var(--card)}
+.robin img:nth-child(4){object-position:70% 50%}
+@media (max-width:900px){.robin{padding-bottom:72px}.robin .strip{grid-template-columns:1fr 1fr}}
+
+.about{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start;padding-block:56px 96px;position:relative}
+.about::before{content:"";position:absolute;top:0;left:24px;right:24px;border-top:1.5px solid var(--ink)}
+.about h2{font-size:clamp(48px,6vw,96px)}
+.about p{font-size:19px;color:var(--muted);max-width:52ch}
+.about p+p{margin-top:16px}
+.about ul{list-style:none;margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+.about li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+
+.closing{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;padding-bottom:96px}
+.closing h2{font-size:clamp(64px,9vw,150px)}
+.closing p{font-size:19px;color:var(--muted);margin-bottom:28px;max-width:36ch}
+footer{border-top:1.5px solid var(--ink);padding-block:24px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.niches .niche:nth-child(2){transition-delay:.08s}.niches .niche:nth-child(3){transition-delay:.16s}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:900px){
+  .hero{padding-block:24px 56px}
+  .hero .row{grid-template-columns:1fr;margin-top:28px}
+  .hero .ctas{justify-content:flex-start}
+  .niches{grid-template-columns:1fr;padding-bottom:72px}
+  .niche{min-height:440px}
+  .about{grid-template-columns:1fr;gap:24px;padding-bottom:72px}
+  .closing{grid-template-columns:1fr}
+}
+
+.brand,nav .wrap>a:first-child{display:inline-flex;align-items:center;gap:12px}
+.logo{height:34px;width:auto;flex:none}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 592" fill="currentColor"><polygon points="12,135 98,90 98,144 75,158 75,438 98,452 98,500 12,455 12,404 35,418 35,175 12,189"/><polygon points="165,52 240,8 315,52 212,526 240,542 273,522 273,500 315,478 315,538 240,582 165,538 268,74 240,58 205,80 205,90 165,112"/><polygon points="468,135 382,90 382,144 405,158 405,438 382,452 382,500 468,455 468,404 445,418 445,175 468,189"/></svg>Philipp Izosimov</a>
+  <a class="btn btn-red" href="mailto:kontakt@iziprojects.de?subject=Anfrage">Anfragen</a>
+</div></nav>
+
+<main>
+  <section class="wrap hero">
+    <h1 class="cond reveal">Video und Foto,<br>wenn es <em>zählt.</em></h1>
+    <div class="row">
+      <p class="reveal">Ich bin Philipp, Videograf und Fotograf aus NRW. Ich filme Fight Nights, Messen und Unternehmen und alles, was laut und schnell ist. Such dir aus, worum es bei dir geht.</p>
+      <div class="ctas reveal">
+        <a class="btn btn-red" href="mailto:kontakt@iziprojects.de?subject=Anfrage">Projekt anfragen</a>
+        <a class="btn btn-line" href="https://instagram.com/derbestephilipp">Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap niches" aria-label="Leistungen">
+    <a class="niche main reveal" href="fight-events/index.html">
+      <video src="media/h_einlauf.mp4" poster="media/h_einlauf.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+      <div class="in">
+        <span class="tag">Kampfsport</span>
+        <h2 class="cond">Fight-Events</h2>
+        <p>Einläufe, Highlights, Aftermovie und Fotos. Erste Clips noch in der Nacht.</p>
+        <span class="go">Zur Seite <span>&rarr;</span></span>
+      </div>
+    </a>
+    <a class="niche reveal" href="mailto:kontakt@iziprojects.de?subject=Anfrage%20Unternehmen%20und%20Messen">
+      <img src="media/home_business.jpg" alt="" loading="lazy">
+      <div class="in">
+        <span class="tag">Business</span>
+        <h2 class="cond">Unter&shy;nehmen &amp; Messen</h2>
+        <p>Messefilme, Interviews und Recruiting-Videos, die nach euch klingen.</p>
+        <span class="go">Anfragen <span>&rarr;</span></span>
+      </div>
+    </a>
+    <a class="niche reveal" href="mailto:kontakt@iziprojects.de?subject=Anfrage%20Motorsport%20und%20Adrenalin">
+      <img src="media/home_adrenalin.jpg" alt="" loading="lazy">
+      <div class="in">
+        <span class="tag">Motorsport</span>
+        <h2 class="cond">Motor&shy;sport &amp; Adrenalin</h2>
+        <p>Bikes, Autos, Ausfahrten und Sport. Nah dran und in Bewegung.</p>
+        <span class="go">Anfragen <span>&rarr;</span></span>
+      </div>
+    </a>
+  </section>
+
+  <section class="wrap robin" aria-label="Fotos von Robin Wuppi">
+    <div class="head reveal">
+      <h2 class="cond">Zuletzt: <em style="font-style:normal;color:var(--accent)">Robin Wuppi</em></h2>
+      <p>Fokus vor dem Kampf, Einlauf, Schlagabtausch und die erhobene Hand. Ein Abend, vier Momente.</p>
+    </div>
+    <div class="strip">
+      <img class="reveal" src="media/robin4.jpg" alt="Robin Wuppi konzentriert sich vor dem Kampf am Käfig" loading="lazy">
+      <img class="reveal" src="media/robin2.jpg" alt="Kämpfer beim Einlauf mit Handschuhen und roter Hose" loading="lazy">
+      <img class="reveal" src="media/robin3.jpg" alt="Schlagabtausch im Käfig" loading="lazy">
+      <img class="reveal" src="media/robin1.jpg" alt="Ringrichter hebt nach dem Kampf die Hand des Siegers" loading="lazy">
+    </div>
+  </section>
+
+  <section class="wrap about">
+    <h2 class="cond reveal">Ich trainiere selbst.</h2>
+    <div class="reveal">
+      <p>Kampfsport, Autos und Reisen sind meine Welt, darum filme ich am liebsten dort, wo es Energie gibt. Ich weiß, wann der Moment kommt, und stehe schon da.</p>
+      <p>Für Unternehmen heißt das: kein steifes Imagevideo, sondern echte Menschen und Szenen, die man zu Ende schaut.</p>
+      <ul>
+        <li>Helix</li><li>GMC Fight Night</li><li>HMA</li><li>Bergische Bautage</li><li>4Starters</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <h2 class="cond reveal">Was steht an?</h2>
+    <div class="reveal">
+      <p>Schreib mir kurz Datum, Ort und worum es geht. Du bekommst innerhalb von 24 Stunden eine Antwort.</p>
+      <a class="btn btn-red" href="mailto:kontakt@iziprojects.de?subject=Anfrage">kontakt@iziprojects.de</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>Philipp Izosimov, Video und Foto in NRW</span>
+  <span><a href="https://instagram.com/derbestephilipp">Instagram</a> &nbsp; <a href="mailto:kontakt@iziprojects.de">kontakt@iziprojects.de</a> &nbsp; <a href="impressum/index.html">Impressum</a> &nbsp; <a href="datenschutz/index.html">Datenschutz</a></span>
+</div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video und Foto für Fight-Events | Philipp Izosimov</title>
+<meta name="description" content="Einlauf, Kampf, Sieg: Video und Foto für Kampfsport-Events in NRW. Erste Clips noch in der Nacht.">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+:root{
+  --bg:#0f0f10; --ink:#f1efec; --muted:#a3a19d; --line:#2a2a2d; --card:#18181a;
+  --accent:#d6402c; --accent-ink:#fff8f5; --ease:cubic-bezier(0.16,1,0.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:24px}
+.cond{font-family:Archivo,sans-serif;font-stretch:65%;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-0.005em}
+.btn{display:inline-flex;align-items:center;height:54px;padding:0 28px;border-radius:4px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform .35s var(--ease),background .25s var(--ease)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn-red{background:var(--accent);color:var(--accent-ink)}
+.btn-red:hover{background:#e04a35}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bg)}
+nav{position:sticky;top:0;z-index:10;background:rgba(15,15,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+nav .brand{font-family:Archivo,sans-serif;font-stretch:70%;font-weight:900;font-size:24px;text-transform:uppercase;text-decoration:none}
+nav .btn{height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{padding-block:24px 72px}
+.hero h1{font-size:clamp(64px,13.5vw,212px)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .row{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;margin-top:40px;align-items:end}
+.hero p{font-size:20px;max-width:30ch;color:var(--muted)}
+.hero .ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tri figure{position:relative}
+.tri video{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:4px;background:var(--card)}
+.tri figcaption{font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;text-transform:uppercase;font-size:22px;margin-top:10px}
+
+/* deliverables as big rows */
+.rows{border-top:1.5px solid var(--ink)}
+.rows li{list-style:none;display:grid;grid-template-columns:1fr 1.2fr auto;gap:32px;align-items:baseline;padding-block:28px;border-bottom:1px solid var(--line)}
+.rows h3{font-size:clamp(40px,5vw,72px)}
+.rows p{color:var(--muted);font-size:18px;max-width:46ch}
+.rows .when{font-weight:600;font-size:15px;white-space:nowrap;color:var(--accent)}
+.deliver{padding-block:96px}
+.deliver h2{font-size:clamp(28px,3vw,40px);font-family:Geist,sans-serif;font-weight:600;margin-bottom:28px;max-width:24ch;line-height:1.15}
+
+/* showreel split with image */
+.reel{display:grid;grid-template-columns:auto 1fr 1fr;gap:24px;align-items:end;padding-bottom:96px}
+.reel video{width:min(340px,80vw);aspect-ratio:9/16;object-fit:cover;border-radius:4px;background:#000}
+.reel .shot{aspect-ratio:9/16;width:100%;max-width:340px;justify-self:end}
+.reel .txt{display:flex;flex-direction:column;justify-content:flex-end;padding:8px 8px 8px 24px}
+.reel h2{font-size:clamp(48px,6vw,96px)}
+.reel p{margin-top:20px;font-size:18px;color:var(--muted);max-width:36ch}
+.reel .shot{border-radius:4px;overflow:hidden}
+.reel .shot img{width:100%;height:100%;object-fit:cover}
+
+/* process: compact numbered band */
+.process{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:64px 48px;margin-bottom:96px}
+.process h2{font-size:clamp(44px,5vw,80px);margin-bottom:40px}
+.process ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s}
+.process li{counter-increment:s}
+.process li::before{content:counter(s);display:block;font-family:Archivo,sans-serif;font-stretch:65%;font-weight:900;font-size:64px;line-height:1;color:var(--accent);margin-bottom:12px}
+.process h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.process p{color:var(--muted)}
+
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:280px 280px;gap:10px;padding-bottom:96px}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.gallery img:first-child{grid-row:span 2}
+.gallery img.bw{border:7px solid #f4f4f1;border-radius:2px;object-position:55% 50%}
+.gallery img:nth-child(4){grid-column:span 2}
+/* closing */
+.closing{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;padding-bottom:96px}
+.closing h2{font-size:clamp(64px,9vw,150px)}
+.closing p{font-size:19px;color:var(--muted);margin-bottom:28px;max-width:36ch}
+footer{border-top:1.5px solid var(--ink);padding-block:24px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{text-decoration:none}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.tri figure:nth-child(2){transition-delay:.08s}.tri figure:nth-child(3){transition-delay:.16s}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:900px){
+  .hero .row{grid-template-columns:1fr;margin-top:28px}
+  .tri figcaption{font-size:16px}
+  .rows li{grid-template-columns:1fr;gap:6px}
+  .deliver{padding-block:72px}
+  .reel{grid-template-columns:1fr}
+  .reel video{width:100%}
+  .reel .txt{padding:8px 0 0}
+  .reel .shot{aspect-ratio:4/3}
+  .process{padding:48px 24px;margin-bottom:72px}
+  .process ol{grid-template-columns:1fr 1fr;gap:28px}
+  .closing{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto;padding-bottom:72px}
+  .gallery img{aspect-ratio:3/4;height:auto}
+  .gallery img:first-child{grid-row:auto;grid-column:span 2;aspect-ratio:4/3}
+  .gallery img:nth-child(4){grid-column:span 2;aspect-ratio:4/3}
+}
+
+.brand,nav .wrap>a:first-child{display:inline-flex;align-items:center;gap:12px}
+.logo{height:34px;width:auto;flex:none}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 592" fill="currentColor"><polygon points="12,135 98,90 98,144 75,158 75,438 98,452 98,500 12,455 12,404 35,418 35,175 12,189"/><polygon points="165,52 240,8 315,52 212,526 240,542 273,522 273,500 315,478 315,538 240,582 165,538 268,74 240,58 205,80 205,90 165,112"/><polygon points="468,135 382,90 382,144 405,158 405,438 382,452 382,500 468,455 468,404 445,418 445,175 468,189"/></svg>Philipp Izosimov</a>
+  <a class="btn btn-red" href="mailto:kontakt@iziprojects.de?subject=Anfrage%20Fight-Event">Event anfragen</a>
+</div></nav>
+
+<main>
+  <section class="wrap hero">
+    <h1 class="cond reveal">Einlauf. Kampf. <em>Sieg.</em></h1>
+    <div class="row">
+      <div class="reveal">
+        <p>Ich filme eure Fight Night so, wie sie sich in der Halle anfühlt. Die ersten Clips sind noch in der Nacht online.</p>
+        <div class="ctas">
+          <a class="btn btn-red" href="mailto:kontakt@iziprojects.de?subject=Anfrage%20Fight-Event">Event anfragen</a>
+          <a class="btn btn-line" href="#showreel">Showreel ansehen</a>
+        </div>
+      </div>
+      <div class="tri">
+        <figure class="reveal"><video src="../media/h_einlauf.mp4" poster="../media/h_einlauf.jpg" autoplay muted loop playsinline aria-label="Kämpfer beim Einlauf mit erhobener Faust"></video><figcaption>Einlauf</figcaption></figure>
+        <figure class="reveal"><video src="../media/h4_kampf.mp4" poster="../media/h4_kampf.jpg" autoplay muted loop playsinline aria-label="Schlagabtausch im Käfig in Zeitlupe"></video><figcaption>Kampf</figcaption></figure>
+        <figure class="reveal"><video src="../media/h3_sieg.mp4" poster="../media/h3_sieg.jpg" autoplay muted loop playsinline aria-label="Ringrichter hebt die Hand der Siegerin"></video><figcaption>Sieg</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap deliver">
+    <h2 class="reveal">Das habt ihr nach eurem Event in der Hand.</h2>
+    <ul class="rows">
+      <li class="reveal"><h3 class="cond">Walkouts</h3><p>Jeder Einlauf als eigener Clip im Hochformat. Die Kämpfer teilen ihn und bringen ihre Fans zu euch.</p><span class="when">Noch in der Nacht</span></li>
+      <li class="reveal"><h3 class="cond">Highlights</h3><p>Finishes, harte Runden und der Moment, in dem die Hand nach oben geht.</p><span class="when">Bis 48 Stunden</span></li>
+      <li class="reveal"><h3 class="cond">Aftermovie</h3><p>60 bis 90 Sekunden für Website, Sponsoren und den Vorverkauf eures nächsten Events.</p><span class="when">Bis 48 Stunden</span></li>
+      <li class="reveal"><h3 class="cond">Fotos</h3><p>Bearbeitete Bilder für Presse und Social Media, auf Wunsch auch vom Wiegen.</p><span class="when">Bis 48 Stunden</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap reel" id="showreel">
+    <video class="reveal" src="../media/showreel.mp4" poster="../media/h_funken.jpg" controls playsinline preload="none" aria-label="Fight Showreel von Philipp Izosimov"></video>
+    <div class="txt reveal">
+      <h2 class="cond">Ich trainiere selbst.</h2>
+      <p>Darum weiß ich, wann der Moment kommt, und stehe schon da. Zuletzt bei Helix, der GMC Fight Night, bei HMA und beim Einlauf von Sedat.</p>
+    </div>
+    <div class="shot reveal"><img src="../media/h_einlauf_kaefig.jpg" alt="Kämpfer steigt in den Käfig, von hinten fotografiert"></div>
+  </section>
+
+  <section class="wrap gallery" aria-label="Bilder von Fight Nights">
+    <img class="reveal bw" src="../media/bw_kaefig.jpg" alt="Schlagabtausch im Käfig in Schwarz-Weiß">
+    <img class="reveal" src="../media/h_mikro.jpg" alt="Siegerin beim Interview im Käfig">
+    <img class="reveal" src="../media/h_sedat_team.jpg" alt="Sedat umarmt sein Team nach dem Kampf">
+    <img class="reveal" src="../media/h_einlauf_funken.jpg" alt="Kämpfer reißt beim Einlauf zwischen Funkenfontänen die Arme hoch">
+  </section>
+
+  <section class="wrap">
+    <div class="process reveal">
+      <h2 class="cond">So läuft es ab</h2>
+      <ol>
+        <li><h3>Kurzes Telefonat</h3><p>15 Minuten zu Card, Halle und Kanälen. Angebot am selben Tag.</p></li>
+        <li><h3>Vor dem Event</h3><p>Auf Wunsch Promo-Clips und Fighter-Porträts für den Vorverkauf.</p></li>
+        <li><h3>Event-Abend</h3><p>Vom Wiegen bis zum letzten Kampf vor Ort, jeder Einlauf im Kasten.</p></li>
+        <li><h3>Lieferung</h3><p>Erste Clips in der Nacht, der Rest innerhalb von 48 Stunden.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <h2 class="cond reveal">Nächstes Event?</h2>
+    <div class="reveal">
+      <p>Schreibt mir Datum und Halle. Ihr bekommt innerhalb von 24 Stunden ein Angebot, passend zur Größe eures Events.</p>
+      <a class="btn btn-red" href="mailto:kontakt@iziprojects.de?subject=Anfrage%20Fight-Event">Event anfragen</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>Philipp Izosimov, Video und Foto für Kampfsport in NRW</span>
+  <span><a href="https://instagram.com/derbestephilipp">Instagram</a> &nbsp; <a href="mailto:kontakt@iziprojects.de">kontakt@iziprojects.de</a> &nbsp; <a href="../impressum/index.html">Impressum</a> &nbsp; <a href="../datenschutz/index.html">Datenschutz</a></span>
+</div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// Loops versetzt starten, damit die Flashes nicht gleichzeitig kommen
+document.querySelectorAll('.tri video').forEach((v,i)=>{v.addEventListener('loadedmetadata',()=>{v.currentTime=i*1.5},{once:true})});
+</script>
+</body>
+</html>
+
+</body></html>
